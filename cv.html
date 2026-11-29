@@ -80,21 +80,22 @@
           <div class="cv-item-meta">Aug 2025 &ndash; Present</div>
         </div>
         <ul>
-  <li>Built and deployed a <strong>production real-time voice agent</strong> for broadband field diagnostics, orchestrating VAD &rarr; STT &rarr; LLM &rarr; TTS turn-taking in LangGraph; achieved <strong>sub-1,000 ms round-trip latency</strong> on Airtel IQ telephony while supporting concurrent live calls.</li>
+<ul>
+  <li>Built and deployed <strong>Load-balancing AI agent</strong>, a LangGraph agent with tool calling that decides where to move traffic between frequency bands on Airtel's network (<strong>~205K cells</strong>). It combines strict rule checks in Python with LLM judgement for borderline cases and finds <strong>2.5&times;</strong> more load-balancing opportunities than the existing rule engine. Served Qwen 3.6 35B on vLLM at 64 concurrent requests with a 4.7 s average response time; currently adding sector-level memory to the agent.</li>
 
-  <li>Built a <strong>60+ hour synthetic Hindi-English code-switched telecom speech corpus</strong> using Indic TTS across diverse speaker personas, intents, and domain-specific utterances; developed a production-matched degradation pipeline with G.711 &micro;-law encoding, 8 kHz band-limiting, and probabilistic real-noise augmentation at 10&ndash;28 dB SNR to close the acoustic gap between training and telephony inference.</li>
+  <li>Built and deployed a <strong>production real-time voice agent</strong> for broadband field diagnostics, orchestrating VAD &rarr; STT &rarr; LLM &rarr; TTS turn-taking in LangGraph on live 8 kHz Airtel IQ telephony. Achieved <strong>sub-1,000 ms end-to-end latency</strong>, with STT under <strong>100 ms</strong> across 40+ concurrent calls.</li>
 
-  <li>Fine-tuned <strong>NVIDIA Nemotron's cache-aware streaming RNN-T ASR</strong> on synthetic + real telecom speech, achieving <strong>7% English / 14% Hindi WER</strong> on code-switched telephony; deployed the model on GPU via sherpa-onnx for low-latency streaming inference.</li>
+  <li>Created a <strong>80+ hour synthetic Hindi-English code-switched telecom speech corpus</strong> with VoxCPM2 across varied speakers and intents, plus a telephony degradation pipeline (G.711 &micro;-law, 8 kHz band-limiting, real-noise augmentation at 10&ndash;28 dB SNR) to close the gap between training audio and live calls.</li>
 
-  <li>Fine-tuned <strong>Meta Omnilingual ASR 1B/3B LLM variants</strong> on the same telecom-domain corpus, achieving <strong>9% English / 16% Hindi WER</strong> on code-switched telephony; deployed Omnilingual ASR on NVIDIA Triton for production inference and evaluated model/serving trade-offs across architectures.</li>
+  <li>Fine-tuned and compared two ASR model families on synthetic and real telecom speech: <strong>NVIDIA Nemotron streaming RNN-T</strong> (<strong>7% English / 14% Hindi WER</strong>, served with sherpa-onnx on GPU) and <strong>Meta Omnilingual ASR 1B/3B</strong> (9% / 16% WER, served on NVIDIA Triton), weighing accuracy against latency and serving cost.</li>
 
-  <li>Owned the <strong>production speech-inference stack end to end</strong>, integrating Silero VAD, DeepFilterNet denoising, bandwidth extension, 8 kHz telephony preprocessing, FastAPI/WebSockets streaming, and a MongoDB-backed priority queue + call-state machine for concurrent live-session orchestration and low-latency audio processing.</li>
+  <li>Owned the <strong>speech-inference stack end to end</strong>: Silero VAD, DeepFilterNet denoising, bandwidth extension, FastAPI/WebSocket streaming, and a MongoDB-backed priority queue and call-state machine for concurrent live sessions.</li>
 
-  <li>Built and deployed a <strong>production RAG assistant for Airtel's Duct and VoLTE Steering systems</strong>, indexing a <strong>485K-LOC telecom codebase into 17K AST-aware function chunks</strong> across 25 circles/states alongside 300+ Confluence documents; implemented BGE-M3 embeddings, Qdrant retrieval, BGE-reranker-v2-M3, and a self-hosted Qwen LLM on H100/vLLM to deliver streaming, grounded, source-cited answers to engineers.</li>
+  <li>Built a <strong>production RAG assistant</strong> for engineers on Airtel's Duct and VoLTE Steering systems, indexing a <strong>485K-line codebase</strong> (17K function-level chunks) and 300+ Confluence documents. Self-hosted Qwen on vLLM (H100) with BGE-M3 retrieval and reranking for streaming, source-cited answers.</li>
 
-  <li>Rebuilt Airtel's <strong>2G/4G/5G telecom data platform</strong>, migrating 20+ PySpark/pandas ETL workflows to Dockerized Airflow with CI/CD and processing terabyte-scale daily broadband data; improved pipeline throughput by <strong>75%</strong> while reducing compute cost by <strong>85%</strong>, powering network-health KPIs, churn signals, and CX analytics.</li>
+  <li>Rebuilt Airtel's <strong>2G/4G/5G data platform</strong>, moving 20+ PySpark/pandas ETL workflows to Dockerized Airflow with CI/CD over terabyte-scale daily data. Improved throughput by <strong>75%</strong> and cut compute cost by <strong>85%</strong>, powering network-health KPIs, churn signals and CX analytics.</li>
 
-  <li>Led <strong>nationwide Duct operations across 12+ states</strong> as technical lead and primary SME/POC for a business-critical program impacting customer network performance, traffic, and tower/cell operations; coordinated cross-functional teams and deployed real-time monitoring that eliminated manual inspections and provided stakeholders with live operational visibility.</li>
+  <li>Technical lead and primary point of contact for <strong>Duct</strong>, Airtel's 24/7 network operations platform that pushes live changes to cells (locking, antenna tilt, load balancing) across <strong>12+ states</strong>, with up to <strong>200K actions a day</strong> in the largest regions at <strong>99.9% uptime</strong>. Built real-time monitoring that replaced manual inspections and gave stakeholders live visibility.</li>
 </ul>
       </div>
 
