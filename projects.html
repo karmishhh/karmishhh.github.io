@@ -30,10 +30,19 @@
   <div class="container">
     <div class="page-head">
       <h1>Projects</h1>
-      <div class="subtitle">Track listing pending</div>
+      <div class="subtitle">Selected work &middot; 2026</div>
     </div>
 
-    <p>Building&hellip;</p>
+    <div class="item project">
+      <h3><a href="https://github.com/karmishhh/audio-telemetry-engine" target="_blank">Audio Telemetry Engine</a></h3>
+      <div class="meta">Python &middot; ONNX &middot; React &middot; 2026</div>
+      <p>An open-source engine that cleans up and measures speech audio before it reaches a speech recogniser, live or from files. It detects the format (even raw phone audio), scores quality, removes noise with three swappable models, finds speech and works out who spoke when, all on a laptop CPU with no PyTorch.</p>
+      <p>Measured findings: noise removal raised Whisper&rsquo;s word error rate from 12.6% to 17&ndash;21%, so the pipeline keeps raw audio for recognition; speaker-count error on real meetings dropped from 69% to 26% after retuning; live noise suppression adds about 26&ndash;37 ms.</p>
+      <div class="item-links">
+        <a href="https://github.com/karmishhh/audio-telemetry-engine" target="_blank">Code</a>
+        <a href="https://github.com/karmishhh/audio-telemetry-engine/blob/main/docs/benchmarks.md" target="_blank">Benchmarks</a>
+      </div>
+    </div>
   </div>
 
   <footer>

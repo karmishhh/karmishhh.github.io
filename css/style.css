@@ -511,6 +511,16 @@ section {
   max-width: 62ch;
 }
 
+.item.project {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.item.project p {
+  flex: 0 0 100%;
+  max-width: none;
+}
+
 .item-links {
   flex-basis: 100%;
   display: flex;
